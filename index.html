@@ -1,1 +1,114 @@
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BEPC Guinée - Révisions</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f1f5f9;color:#111}
+header{background:#0f766e;color:white;padding:20px;text-align:center}
+header h1{margin:0;font-size:26px}
+header p{opacity:.9}
+.wrap{max-width:800px;margin:auto;padding:16px}
+.card{background:white;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+button{width:100%;padding:13px;border:0;border-radius:10px;background:#0f766e;color:white;font-size:16px;font-weight:bold;margin-top:8px}
+button.sec{background:#e2e8f0;color:#111}
+.opt{background:#f8fafc;border:2px solid #e2e8f0;padding:12px;border-radius:10px;margin:8px 0;cursor:pointer}
+.opt:hover{border-color:#0f766e}
+.hidden{display:none}
+h2{margin-top:0}
+.badge{display:inline-block;background:#fef3c7;padding:5px 10px;border-radius:20px;font-size:13px;font-weight:bold}
+.score{font-size:32px;text-align:center;font-weight:bold;color:#0f766e}
+</style>
+</head>
+<body>
+<header>
+<h1>🇬🇳 BEPC GUINÉE</h1>
+<p>Révise et réussis ton BEPC 2026</p>
+</header>
+<div class="wrap">
+
+<div id="home">
+<div class="card">
+<span class="badge">🔥 100% Gratuit - Pour la Guinée</span>
+<h2>Choisis ta matière</h2>
+<p>Clique sur une matière pour commencer un quiz de 5 questions.</p>
+<button onclick="start('Maths')">📐 Maths</button>
+<button onclick="start('Français')">📚 Français</button>
+<button onclick="start('Physique')">⚡ Physique - Chimie</button>
+<button onclick="start('Biologie')">🧬 Biologie</button>
+<button onclick="start('Histoire-Géo')">🌍 Histoire - Géo</button>
+</div>
+<div class="card">
+<h2>📋 Conseils BEPC</h2>
+<p>✅ Révise 30 min par jour<br>✅ Fais les quiz sans regarder les réponses<br>✅ Recommence jusqu'à avoir 5/5</p>
+</div>
+</div>
+
+<div id="quiz" class="hidden">
+<div class="card">
+<p id="qCount"></p>
+<h2 id="qText"></h2>
+<div id="opts"></div>
+<button class="sec" onclick="goHome()">⬅ Retour accueil</button>
+</div>
+</div>
+
+<div id="result" class="hidden">
+<div class="card">
+<h2>🎉 Résultat</h2>
+<div class="score" id="scoreText"></div>
+<p id="msg" style="text-align:center"></p>
+<button onclick="goHome()">🔁 Recommencer</button>
+</div>
+</div>
+
+</div>
+<script>
+const data={
+"Maths":[
+{q:"Combien font 7 x 8 ?",o:["54","56","64","48"],a:1},
+{q:"Quelle est la racine carrée de 144 ?",o:["11","12","14","16"],a:1},
+{q:"2x + 4 = 10, x = ?",o:["2","3","4","6"],a:1},
+{q:"Combien font 15% de 200 ?",o:["20","25","30","35"],a:2},
+{q:"Un triangle a combien de côtés ?",o:["2","3","4","5"],a:1}
+],
+"Français":[
+{q:"Le pluriel de 'cheval' ?",o:["chevals","chevaux","chevaus","chevales"],a:1},
+{q:"Quel est le synonyme de 'rapide' ?",o:["lent","vite","doux","fort"],a:1},
+{q:"'Il est allé à l'école' : le verbe est ?",o:["être","aller","avoir","faire"],a:1},
+{q:"Le contraire de 'grand' ?",o:["énorme","petit","haut","gros"],a:1},
+{q:"On écrit :",o:["un problême","un problème","un problaime","un problèmee"],a:1}
+],
+"Physique":[
+{q:"L'unité de la force est ?",o:["Joule","Watt","Newton","Volt"],a:2},
+{q:"Formule de l'eau ?",o:["CO2","O2","H2O","NaCl"],a:2},
+{q:"La vitesse se calcule ?",o:["distance x temps","distance / temps","temps / distance","distance + temps"],a:1},
+{q:"Quel métal est attiré par un aimant ?",o:["Cuivre","Aluminium","Fer","Or"],a:2},
+{q:"L'unité de l'énergie ?",o:["Newton","Joule","Ampère","Mètre"],a:1}
+],
+"Biologie":[
+{q:"L'organe qui pompe le sang ?",o:["Foie","Poumon","Cœur","Rein"],a:2},
+{q:"La photosynthèse se fait dans ?",o:["Les racines","Les feuilles","Les fleurs","Les graines"],a:1},
+{q:"Combien de pattes a une araignée ?",o:["6","8","10","4"],a:1},
+{q:"Le sang transporte ?",o:["L'oxygène","L'eau","Le sucre","Le sel"],a:0},
+{q:"L'homme respire avec ?",o:["Le cœur","Les poumons","Le foie","L'estomac"],a:1}
+],
+"Histoire-Géo":[
+{q:"La capitale de la Guinée ?",o:["Labé","Kankan","Conakry","Kindia"],a:2},
+{q:"La Guinée est en ?",o:["Asie","Europe","Afrique","Amérique"],a:2},
+{q:"Le fleuve Niger passe par ?",o:["La Guinée","Le Canada","La Chine","Le Brésil"],a:0},
+{q:"La Guinée a eu son indépendance en ?",o:["1958","1960","1962","1970"],a:0},
+{q:"Quel pays est voisin de la Guinée ?",o:["Mali","Togo","Ghana","Nigeria"],a:0}
+]
+};
+let cur=[],idx=0,score=0,mat="";
+function start(m){mat=m;cur=data[m];idx=0;score=0;document.getElementById('home').classList.add('hidden');document.getElementById('result').classList.add('hidden');document.getElementById('quiz').classList.remove('hidden');showQ();}
+function showQ(){let q=cur[idx];document.getElementById('qCount').textContent=mat+" - Question "+(idx+1)+" / "+cur.length;document.getElementById('qText').textContent=q.q;let h="";q.o.forEach((o,i)=>{h+=`<div class="opt" onclick="answer(${i})">${o}</div>`});document.getElementById('opts').innerHTML=h;}
+function answer(i){if(i===cur[idx].a) score++;idx++;if(idx<cur.length) showQ();else{ document.getElementById('quiz').classList.add('hidden');document.getElementById('result').classList.remove('hidden');document.getElementById('scoreText').textContent=score+" / "+cur.length;document.getElementById('msg').textContent=score>=4?"Excellent, continue comme ça ! 🎉":score>=2?"Bien, recommence pour avoir 5/5 💪":"Ne lâche pas, réessaie ! 📚";}}
+function goHome(){document.getElementById('home').classList.remove('hidden');document.getElementById('quiz').classList.add('hidden');document.getElementById('result').classList.add('hidden');}
+</script>
+</body>
+</html>
