@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BEPC Guinée</title>
+<style>
+body{font-family:Arial;margin:0;background:#f4f6f8}
+header{background:#008751;color:white;text-align:center;padding:20px}
+header h1{margin:0}
+.pay{background:#fff3cd;margin:12px;padding:16px;border-radius:12px;text-align:center;line-height:1.6}
+.num{font-size:24px;color:#d35400}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.card{background:white;padding:22px 10px;border-radius:14px;text-align:center;font-size:18px;font-weight:bold;box-shadow:0 2px 6px #ccc}
+button{background:#008751;color:white;border:0;padding:12px 18px;border-radius:10px;font-size:16px}
+input{padding:12px;font-size:16px;width:60%;border-radius:10px;border:1px solid #aaa}
+.year{background:white;margin:10px;padding:16px;border-radius:12px}
+.links{margin-top:10px;display:flex;gap:10px}
+.links a{flex:1;text-align:center;background:#008751;color:white;padding:12px;border-radius:10px;text-decoration:none;font-weight:bold}
+.links a.c{background:#d35400}
+.back{margin:12px;background:#333}
+</style>
+</head>
+<body>
+<header><h1>BEPC Guinée</h1><p>Sujets et corrigés 2015 à 2025</p></header>
+<div class="pay">
+<b>Débloquer 1 sujet : 5 000 FG</b><br>
+Payez par Orange Money au<br>
+<b class="num">+224 610 73 08 74</b><br>
+Après paiement, envoyez la capture sur WhatsApp au même numéro.<br>
+On vous donne le code de déblocage.
+</div>
+<div id="app"></div>
+<script>
+var matieres=[
+["Maths","ma@2","Mathematiques"],
+["Physique","phy22","Physique"],
+["Chimie","chi22","Chimie"],
+["Biologie","bio22","Biologie"],
+["Français","fra22","Francais"],
+["Anglais","ang22","Anglais"],
+["Histoire-Géo","hg22","Histoire Geographie"],
+["Rédaction","red22","Redaction"],
+["Dictée","dic22","Dictee"],
+["ECM","ecm22","Education civique"]
+];
+var app=document.getElementById("app");
+function accueil(){
+var h='<div class="grid">';
+for(var i=0;i<matieres.length;i++){
+h+='<div class="card" onclick="ouvrir('+i+')">'+matieres[i][0]+'<br><small>2025 gratuit</small></div>';
+}
+app.innerHTML=h+'</div>';
+}
+function ouvrir(i){
+var nom=matieres[i][0];
+var code=matieres[i][1];
+var rech=matieres[i][2];
+var ok=localStorage.getItem(nom)==="1";
+var h='<button class="back" onclick="accueil()">Retour</button>';
+h+='<h2 style="text-align:center">'+nom+'</h2>';
+if(!ok){
+h+='<div style="text-align:center;padding:10px">';
+h+='<input id="c" placeholder="Entre le code"> ';
+h+='<button onclick="debloquer(\''+nom+'\',\''+code+'\','+i+')">Débloquer</button>';
+h+='<p>Pas de code ? Paye <b>5 000 FG</b> au <b>+224 610 73 08 74</b></p></div>';
+}
+for(var y=2025;y>=2015;y--){
+var q=encodeURIComponent("BEPC Guinee "+rech+" "+y);
+var qc=encodeURIComponent("BEPC Guinee "+rech+" "+y+" corrige");
+var sujet="https://epreuvesetcorriges.com/index.php?searchword="+q+"&searchphrase=all&option=com_search";
+var corrige="https://epreuvesetcorriges.com/index.php?searchword="+qc+"&searchphrase=all&option=com_search";
+if(y===2025||ok){
+h+='<div class="year"><b>BEPC '+y+' - '+nom+'</b>';
+h+='<div class="links"><a target="_blank" href="'+sujet+'">Sujet</a>';
+h+='<a class="c" target="_blank" href="'+corrige+'">Corrigé</a></div></div>';
+}else{
+h+='<div class="year"><b>BEPC '+y+' - '+nom+'</b><br>Verrouillé - 5 000 FG</div>';
+}
+}
+app.innerHTML=h;
+}
+function debloquer(nom,code,i){
+if(document.getElementById("c").value.trim()===code){
+localStorage.setItem(nom,"1");
+alert("Débloqué !");
+ouvrir(i);
+}else{
+alert("Code incorrect");
+}
+}
+accueil();
+</script>
+</body>
+</html>
